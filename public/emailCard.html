@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Star Kow</title>
+    <link rel="stylesheet" type="text/css" href="starKowStylesheet.css">
+    <script src="starKowJavaScript.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+      .card-email-page {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin: 2rem auto;
+        font-family: 'Segoe UI', sans-serif;
+      }
+      
+      .final-card {
+        display: flex;
+        width: 600px;
+        height: 400px;
+        background: #fff8fc;
+        border-radius: 16px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        overflow: hidden;
+        border: 2px solid #e6bdf2;
+      }
+  
+      /* Text Side */
+      .card-left {
+        flex: 1;
+        padding: 2rem;
+        background: #fff0f5;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: flex-start;
+      }
+      
+      .card-to,
+      .card-message,
+      .card-from {
+        font-size: 1.3rem;
+        color: #333;
+        margin: 0.8rem 0;
+        text-align: center;
+      }
+  
+      .card-message {
+        font-size: 1.5rem;
+        font-weight: 600;
+        align-self: center;
+        line-height: 1.4;
+      }
+  
+      /* Image Side */
+      .card-right {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #fdf3ff;
+        padding: 1rem;
+      }
+  
+      .card-right img {
+        max-height: 100%;
+        max-width: 100%;
+        object-fit: contain; /* 🔑 Makes sure nothing is cropped */
+        border-radius: 12px;
+      }
+      
+      /* Email form below the card */
+      .card-controls {
+        margin-top: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+      }
+      
+      .card-controls input {
+        padding: 0.6rem;
+        width: 300px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+      }
+      
+      .card-controls button {
+        background-color: #cc71e5;
+        color: white;
+        border: none;
+        padding: 0.6rem 1.5rem;
+        border-radius: 8px;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: 0.2s ease;
+      }
+      
+      .card-controls button:hover {
+        background-color: #b15bd4;
+      }
+      </style>
+</head>
+<body>
+    <header id="pageBanner">
+  
+        <div class="logInMenu">
+          <button class="imageBtn" onclick="toggleLoginMenu()">
+            <img class="bannerTopButton" src="images/webIcons/sidebar.png" alt="sidebar" title="sidebar" />
+          </button>
+          <div id="LoginDropdown" class="dropdownContent">
+            <!-- Login links -->
+          </div>
+        </div>
+      
+        <img class="logo" src="images/webIcons/StarKowLogo.png" alt="Star Kow Logo" title="Our logo" />
+      
+        <div id="userPersonalButtons">
+      
+            <a id="basketLink" href="#">
+                <button class="imageBtn">
+                  <img class="bannerTopButton" src="images/webIcons/cart.png" alt="shopping cart" title="Card shopping basket" />
+                </button>
+              </a>    
+      
+              <a href="InboxPage.html" id="messageButton" style="display: none;">
+                <button class="imageBtn">
+                  <img class="bannerTopButton" src="images/webIcons/envelope.png" alt="message box" title="Messages" />
+                </button>
+              </a> 
+      
+          <div class="profileMenu">
+            <img src="images/webIcons/profile.png" class="profileIcon" onclick="toggleProfileMenu()" alt="Profile">
+            <div id="ProfileDropdown" class="dropdownContent">
+              <!-- Profile links -->
+            </div>
+          </div>
+      
+        </div>
+      </header>
+      
+    <div id="subBanner">
+        <!--Navigation Menu Buttons-->
+        <a href="barnpage.html">
+            <!--Link to Home Page-->
+            <button class="navButton">Home</button>
+        </a>
+        <a href="cardMaker.html">
+            <button class="navButton">Make your own</button> <!--Make your own card-->
+        </a>
+        <a href="contactUs.html">
+            <button class="navButton">About us</button>
+        </a>
+
+    </div>
+  <div id="cardMakerPage">
+    <div class="card-email-page">
+
+      <!-- This is the screenshot area -->
+      <div class="final-card" id="card-to-screenshot">
+        <div class="card-left">
+          <p class="card-to">To: <span id="toName">[Recipient]</span></p>
+          <p class="card-message" id="cardMessage">Your lovely message goes here 💐</p>
+          <p class="card-from">From: <span id="fromName">[You]</span></p>
+        </div>
+        <div class="card-right">
+          <img id="cardImage" src="/images/cardImages/templateCard.png" alt="Card Art" />
+        </div>
+      </div>
+    
+      <!-- Not part of screenshot -->
+      <div class="card-controls">
+        <input type="email" id="recipientEmail" placeholder="Recipient's email" />
+      </div>
+    </div>
+    
+    
+  </div>
+
+  <div style="text-align:center; margin-top: 20px;">
+    <button id="sendEmailButton" class="navButton">Send Email</button>
+    <button id="saveDraftButton" class="navButton">Save as Draft</button>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 Star Kow. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function parseTaggedText(customText) {
+      const to = (customText.match(/\[\[TO\]\](.*?)\[\[\/TO\]\]/s) || [])[1] || '';
+      const message = (customText.match(/\[\[MSG\]\](.*?)\[\[\/MSG\]\]/s) || [])[1] || '';
+      const from = (customText.match(/\[\[FROM\]\](.*?)\[\[\/FROM\]\]/s) || [])[1] || '';
+      return { to, message, from };
+    }
+
+    async function generateAndSend(cardArea, email, endpoint) {
+      try {
+        const canvas = await html2canvas(cardArea);
+        const imageData = canvas.toDataURL("image/png");
+
+        const textData = localStorage.getItem('editingText') || '';
+
+        const body = {
+          toEmail: email,
+          imageData: imageData
+        };
+
+        if (endpoint.includes('save-draft')) {
+          body.text = textData; // ✨ Add text if saving a draft
+        }
+
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body)
+        });
+
+        const data = await res.json();
+        if (res.ok) {
+          if (endpoint.includes('email')) {
+            alert("✅ Card sent successfully!");
+            window.location.href = "barnpage.html"; // redirect home
+          } else {
+            alert("✅ Draft saved successfully!");
+          }
+        } else {
+          alert("❌ Failed: " + data.message);
+        }
+      } catch (err) {
+        console.error("Canvas error:", err);
+        alert("❌ Failed to generate image.");
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      const savedImage = localStorage.getItem('editingImage');
+      const savedText = localStorage.getItem('editingText');
+      const recipient = localStorage.getItem('recipientEmail');
+
+      if (savedImage && savedText) {
+        const parsed = parseTaggedText(savedText);
+        document.getElementById('cardImage').src = savedImage;
+        document.getElementById('toName').textContent = parsed.to;
+        document.getElementById('cardMessage').textContent = parsed.message;
+        document.getElementById('fromName').textContent = parsed.from;
+
+        if (recipient) {
+          document.getElementById('recipientEmail').value = recipient;
+        }
+      }
+
+      // ✅ Email Button Logic
+      document.getElementById('sendEmailButton').addEventListener('click', function () {
+        const email = document.getElementById('recipientEmail').value.trim();
+        if (!email) return alert("Please enter the recipient's email!");
+
+        const cardArea = document.getElementById('card-to-screenshot');
+        const img = document.getElementById('cardImage');
+
+        if (!img.complete) {
+          img.onload = () => generateAndSend(cardArea, email, '/email-card');
+        } else {
+          generateAndSend(cardArea, email, '/email-card');
+        }
+      });
+
+      document.getElementById('saveDraftButton').addEventListener('click', function () {
+        const email = document.getElementById('recipientEmail').value.trim();
+        if (!email) return alert("Please enter the recipient's email!");
+
+        const cardArea = document.querySelector('.card-right'); // 🔥 only the image side
+        const img = document.getElementById('cardImage');
+
+        if (!img.complete) {
+          img.onload = () => generateAndSend(cardArea, email, '/save-draft');
+        } else {
+          generateAndSend(cardArea, email, '/save-draft');
+        }
+      });
+    });
+  </script>
+</body>
+</html>

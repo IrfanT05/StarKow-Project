@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Star Kow</title>
+    <link rel="stylesheet" type="text/css" href="starKowStylesheet.css">
+    <script src="starKowJavaScript.js"></script>
+</head>
+<body>
+    <header id="pageBanner">
+  
+        <div class="logInMenu">
+          <button class="imageBtn" onclick="toggleLoginMenu()">
+            <img class="bannerTopButton" src="images/webIcons/sidebar.png" alt="sidebar" title="sidebar" />
+          </button>
+          <div id="LoginDropdown" class="dropdownContent">
+            <!-- Login links -->
+          </div>
+        </div>
+      
+        <img class="logo" src="images/webIcons/StarKowLogo.png" alt="Star Kow Logo" title="Our logo" />
+      
+        <div id="userPersonalButtons">
+      
+            <a id="basketLink" href="#">
+                <button class="imageBtn">
+                  <img class="bannerTopButton" src="images/webIcons/cart.png" alt="shopping cart" title="Card shopping basket" />
+                </button>
+              </a>    
+      
+              <a href="InboxPage.html" id="messageButton" style="display: none;">
+                <button class="imageBtn">
+                  <img class="bannerTopButton" src="images/webIcons/envelope.png" alt="message box" title="Messages" />
+                </button>
+              </a> 
+      
+          <div class="profileMenu">
+            <img src="images/webIcons/profile.png" class="profileIcon" onclick="toggleProfileMenu()" alt="Profile">
+            <div id="ProfileDropdown" class="dropdownContent">
+              <!-- Profile links -->
+            </div>
+          </div>
+      
+        </div>
+      </header>
+    <div id="subBanner">
+        <!--Navigation Menu Buttons-->
+        <a href="barnpage.html">
+            <!--Link to Home Page-->
+            <button class="navButton">Home</button>
+        </a>
+        <a href="cardMaker.html">
+            <button class="navButton">Make your own</button> <!--Make your own card-->
+        </a>
+        <a href="contactUs.html">
+            <button class="navButton">About us</button>
+        </a>
+
+    </div>
+        <footer>
+            <p>&copy; 2025 Star Kow. All rights reserved.</p>
+          </footer>
+</body>
+</html>

@@ -1,0 +1,999 @@
+body {
+    margin: auto;
+    width: 100%;
+    background-color: rgb(239, 196, 208);
+    background-size: 500px 500px;
+}
+
+.logo {
+    width: 130px;
+    height: 100px;
+    justify-content: center;
+}
+
+#pageBanner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: rgb(85, 177, 125);
+    height: 100px;
+    padding: 0 20px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+#subBanner {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgb(42, 98, 79);
+    width: 100%;
+    padding: 10px 0;
+}
+.about-container {
+    background-color: #e83577; /* strong pink */
+    margin: 30px auto;
+    padding: 40px 30px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 800px; /* max width on big screens */
+    text-align: center;
+    color: white;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+
+    .about-container ul {
+        list-style-type: disc;
+        padding-left: 20px;
+        text-align: left;
+    }
+
+    .about-container li {
+        margin-bottom: 10px;
+    }
+/* ------------------ Buttons ------------------ */
+.navButton {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 150px;
+    height: 40px;
+    font-size: 20px;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    outline: none;
+    color: #fff;
+    background-color: #e83577;
+    border: none;
+    border-radius: 50px;
+    box-shadow: 0 2px #999;
+    transition: all 0.2s ease;
+    margin-right: 5px;
+    margin-left: 5px;
+}
+
+    .navButton:hover {
+        background-color: #76193b;
+    }
+
+    .navButton:active {
+        background-color: #b12747;
+        box-shadow: 0 3px #666;
+        transform: translateY(2px);
+    }
+
+    .navButton.clicked {
+        background-color: #b12747;
+    }
+    .uploadWrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start; /* <--- changed from center */
+        margin-top: 20px;
+    }
+    
+    .uploadButtonContainer {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    
+    #uploadLabel {
+        font-family: 'Arial Rounded MT Bold', 'Segoe UI', sans-serif;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 220px;
+        height: 40px;
+        font-size: 20px;
+        font-weight: normal;
+        color: #fff;
+        background-color: #e83577;
+        border: none;
+        border-radius: 50px;
+        box-shadow: 0 2px #999;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        white-space: nowrap;
+        text-align: center;
+        text-decoration: none;
+        outline: none;
+        vertical-align: middle;
+        box-sizing: border-box;
+        flex-shrink: 0;
+        flex-grow: 0;
+    }
+    
+    #uploadLabel:hover {
+        background-color: #76193b;
+    }
+    
+    #uploadLabel:active {
+        background-color: #b12747;
+        box-shadow: 0 3px #666;
+        transform: translateY(2px);
+    }
+    
+    #fileNameDisplayContainer {
+        margin-top: 10px;
+        max-width: 90%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        text-align: center;
+    }
+    
+    #fileNameDisplay {
+        font-size: 16px;
+        font-weight: bold;
+        color: #333;
+    }
+    
+      
+/* Top nav small images */
+img.bannerTopButton {
+    height: 30px;
+    width: 30px;
+}
+.logInMenu, .profileMenu {
+    position: relative;
+    display: inline-block;
+  }
+  
+  .dropdownContent {
+    display: none;
+    position: absolute;
+    top: 100%; /* directly below the button */
+    left: 0;
+    background-color: white;
+    min-width: 150px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 100;
+  }
+.profileMenu {
+    position: relative;
+    display: inline-block;
+}
+
+/* General hover style to apply to both */
+.imageBtn, .profileIcon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: transparent;
+    border: none;
+    border-radius: 50%; /* round feel for both */
+    height: 40px;
+    width: 40px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+    /* Hover effect */
+    .imageBtn:hover, .profileIcon:hover {
+        background-color: rgb(42, 98, 79);
+        transform: scale(1.1);
+    }
+
+    /* Carousel effect */
+
+    .carousel-wrapper {
+        position: relative;
+        overflow: hidden;
+        width: 100%;
+        margin: 0 auto;
+      }
+      
+      .card-carousel {
+        display: flex;
+        overflow-x: auto;
+        scroll-behavior: smooth;
+        scrollbar-width: none;
+        gap: 200px;
+        padding: 20px 0;
+      }
+      .card-carousel::-webkit-scrollbar {
+        display: none;  
+      }
+      
+      .card-box {
+        flex: 0 0 auto;
+        width: 220px;
+        height: 320px;
+        border: 6px solid #4d8752;
+        border-radius: 20px;
+        background-color: white;
+        text-align: center;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+        transition: transform 0.3s;
+      }
+      
+      .card-box img {
+        width: 100%;
+        height: 100%;
+        border-radius: 14px;
+    
+      }
+      
+      .arrow {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 28px;
+        background-color: #ffffff;
+        border: none;
+        border-radius: 50%;
+        padding: 6px 12px;
+        cursor: pointer;
+        z-index: 100;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+      }
+      
+      .arrow.left {
+        left: 0;
+      }
+      
+      .arrow.right {
+        right: 0;
+      }
+      
+
+
+
+/* ------------------ Layout Sections ------------------ */
+#userPersonalButtons {
+    display: flex;
+    align-items: flex-end;
+}
+
+#cardMakerPage {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+}
+
+#themeSelect {
+    display: flex;
+    flex-direction: row;
+    background-color: #e0abbe;
+    border-style: double;
+    border-color: #76193b;
+    border-width: 5px;
+    width: 450px;
+    height: 400px;
+    margin: 5px;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    padding: 3px;
+}
+
+    #themeSelect > div {
+        display: flex;
+        margin: 0;
+        width: 180px;
+        height: 400px;
+        align-items: flex-start;
+        flex-direction: column;
+        justify-content: space-around;
+    }
+
+#themeButtons {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+  
+#cardPreview {
+    display: flex;
+    height: 400px;
+    width: 650px;
+    background-color: azure;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    margin: 10px;
+    border-style: solid;
+    border-width: 2px;
+    border-color: #666;
+    position: relative;
+}
+
+    #cardPreview::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 2px;
+        background-color: black;
+    }
+
+.left-side, .right-side {
+    width: 50%;
+    min-width: 200px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.left-side {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    padding: 10px;
+    gap: 10px;
+    flex: 1; /* allow it to grow with available space */
+    box-sizing: border-box;
+}
+
+.text-to,
+.text-from {
+    padding: 10px;
+    font-size: 16px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+    background-color: #f0ffff;
+    font-family: 'Arial Rounded MT Bold', 'Segoe UI', sans-serif;
+    color: #333;
+}
+
+.text-input {
+    padding: 10px;
+    font-size: 16px;
+    resize: vertical;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+    background-color: #f0ffff;
+    font-family: 'Arial Rounded MT Bold', 'Segoe UI', sans-serif;
+    color: #333;
+    min-height: 120px;
+    height: 100%;
+}
+
+  .preview-img {
+    max-width: 100%;
+    height: 100%;
+    width: 95%;
+    object-fit: contain;
+}
+
+  
+/* ------------------ Photo Scroll Area ------------------ */
+.photo-scroll {
+    width: 22vw;
+    height: 450px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px 10px;
+    background-color: rgb(255, 192, 203);
+    border-left: 3px solid #76193b;
+    box-sizing: border-box;
+}
+
+    .photo-scroll img {
+        width: 145px;
+        height: 220px;
+        object-fit: cover;
+        border: 2px solid #76193b;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: transform 0.2s ease;
+    }
+
+        .photo-scroll img:hover {
+            transform: scale(1.05);
+        }
+
+@media (max-width: 768px) {
+    #cardMakerPage {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    #themeSelect {
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        height: auto;
+        margin: 10px 0;
+        padding: 10px;
+        box-sizing: border-box;
+      }
+      #themeSelect > div {
+        width: 100% !important;
+        height: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+      }
+      #themeButtons,
+      .photo-scroll {
+      width: 100%;
+      box-sizing: border-box;
+      }
+
+      #themeButtons {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        flex-direction: row !important;
+        justify-content: center;
+        gap: 10px;
+        padding: 10px;
+        width: 100%;
+        box-sizing: border-box;
+      }
+      
+      
+      #themeButtons .navButton {
+        flex: 0 1 calc(33.33% - 20px); /* 3 per row with spacing */
+        min-width: 100px;
+        box-sizing: border-box;
+      } 
+
+      .photo-scroll {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overflow-y: hidden;
+        width: 100%;
+        padding: 10px;
+        gap: 10px;
+        box-sizing: border-box;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+      }
+      
+      .photo-scroll img {
+        flex: 0 0 auto;
+        width: 120px;
+        height: auto;
+        scroll-snap-align: start;
+      }
+      
+    
+    #cardPreview {
+        flex-direction: row;
+        width: 100%;
+        height: auto;
+        margin: 10px 0;
+    }
+    
+    .left-side, .right-side {
+        width: 50%;
+        align-items: flex-start;
+        justify-content: flex-start;
+        padding: 10px;
+        box-sizing: border-box;
+    }
+    
+    .left-side {
+        align-items: stretch;
+        gap: 10px;
+    }
+    
+    .text-to,
+    .text-from,
+    .text-input {
+        width: 100%;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+    
+    .preview-img {
+        max-width: 100%;
+        height: auto;
+        object-fit: contain;
+    }      
+    }
+          
+
+.focus-area {
+    margin-left: calc(200px + 22vw);
+    flex: 1;
+    height: calc(100vh - 150px);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 30px;
+    box-sizing: border-box;
+}
+
+    .focus-area img {
+        max-width: 100%;
+        max-height: 85vh;
+        object-fit: contain;
+        border-radius: 10px;
+        box-shadow: 0 0 15px rgba(0,0,0,0.15);
+        margin-top: 10px;
+    }
+
+/* ------------------ Category Buttons ------------------ */
+.category-buttons {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 40px;
+    padding: 40px 20px;
+    width: 200px;
+    background-color: pink;
+    box-shadow: 5px 0 10px rgba(0, 0, 0, 0.05);
+    box-sizing: border-box;
+}
+
+.category-btn {
+    padding: 30px 20px;
+    font-size: 26px;
+    border: none;
+    border-radius: 35px;
+    background-color: #e83577;
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    width: 100%;
+    text-align: center;
+}
+
+    .category-btn:hover {
+        background-color: #c0275e;
+    }
+
+    .category-btn.active {
+        background-color: #76193b;
+        font-weight: bold;
+    }
+
+/* ------------------ Welcome Banner ------------------ */
+.welcome-banner {
+    background: #fcd2c4;
+    border-radius: 50px;
+    padding: 30px;
+    text-align: center;
+    margin: 10px auto;
+    max-width: 90%;
+    font-family: 'Arial Rounded MT Bold', 'Segoe UI', sans-serif;
+}
+
+    .welcome-banner h1 {
+        font-size: 28px;
+        color: #4a5d23;
+    }
+
+    .welcome-banner h2 {
+        font-size: 20px;
+        color: #4a5d23;
+        font-weight: 600;
+    }
+
+    .welcome-banner p {
+        font-size: 18px;
+        color: #4a5d23;
+        font-weight: bold;
+        line-height: 1.5;
+    }
+
+/* ------------------ Card Sections ------------------ */
+.card-section {
+    text-align: center;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.section-title {
+    font-size: 32px;
+    color: #e4576a;
+    font-weight: bold;
+    text-shadow: 2px 2px #f8b6bf;
+    margin-bottom: 30px;
+}
+
+.card-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.card-box {
+    width: 200px;
+    height: 250px;
+    border: 8px solid #4d8752;
+    border-radius: 25px;
+    background-color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    box-shadow: 2px 2px 12px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+    .card-box img {
+        max-width: 90%;
+        max-height: 90%;
+    }
+
+    .card-box:hover {
+        transform: scale(1.05);
+    }
+
+/* ------------------ About Us Section ------------------ */
+.about-container {
+    background-color: #e83577; /* your pink */
+    margin: 30px auto; /* center horizontally */
+    padding: 40px 30px;
+    border-radius: 20px;
+    width: 90%; /* flexible width */
+    max-width: 800px; /* don't get too wide on big screens */
+    text-align: center;
+    color: white;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* soft shadow */
+}
+
+
+.pageHeader {
+    font-size: 32px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    border: 2px dashed #4a4a4a;
+    padding: 10px;
+    border-radius: 12px;
+    display: inline-block;
+    background-color: rgba(255, 255, 255, 0.1); /* light background to make title pop */
+}
+
+/*center title submit box for submit page*/
+#signUpBoxTitle {
+    text-align: center;
+}
+
+#creditCardConfirmation {
+    align-self: left;
+}
+
+/*Making the sign up box have a fill and border reduces the amount of negative space*/
+#signUpBox {
+    margin-bottom: 10px;
+    justify-content: space-evenly; /*make sure the different inputs on the form are spread evenly*/
+    border: 3px solid rgb(42, 98, 79);
+    border-radius: 15px;
+    box-sizing: content-box; /*fit to content*/
+    padding: 40px;
+    background-color: #e83577;
+    box-shadow: 10px 10px rgb(42, 98, 79);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: white;
+    margin-left: 20%;
+    margin-right: 20%;
+    
+}
+/*labels to the left of entry boxes*/
+label, label span {
+    width: 15%;
+    height: auto;
+    align-content: left;
+    padding-bottom: 3%;
+}
+/*input boxes to the right and slightly padded to be more user friendly*/
+input[type="text"], input[type="number"], select {
+    height: auto;
+    align-content: right;
+    padding: 1%;
+}
+/*the input form needs to be distinct from tbe background so is a different colour */
+form {
+    background-color: rgb(85, 177, 125);
+    padding: 2em;
+    border-radius: 17px;
+    box-shadow: 5px 5px rgb(42, 98, 79);
+    width: 100%;
+    max-width: 400px;
+    border-style: solid;
+    border-color: rgb(42, 98, 79);
+}
+/*make the input boxes big and even*/
+.signupInput {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1em;
+    width: 100%;
+}
+
+.signupInput label {
+    width: 120px; /*keeping labels the same size for consistancy */
+    margin-right: 1em;
+    text-align: left; /*labels to the left*/
+}
+/*formating the input boxes to be padded and have different colour text*/
+.signupInput input {
+    flex: 1;
+    padding: 0.5em;
+    border: 1px solid #ccc; /*light coloured border*/
+    border-radius: 4px; /*rounded edge like the buttons*/
+    color: #3b3b3b; /*dark grey but not black text*/
+}
+/*submit button fills the form box*/
+#submitButton {
+    width: 100%;
+    padding: 0.7em;
+}
+
+.dropdownContent {
+    display: none;
+    position: absolute;
+    right: 0;
+    background-color: white;
+    min-width: 120px;
+    box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+    border-radius: 8px;
+    overflow: hidden;
+    z-index: 1;
+}
+
+    .dropdownContent a {
+        color: black;
+        padding: 12px 16px;
+        text-decoration: none;
+        display: block;
+        font-size: 14px;
+    }
+
+        .dropdownContent a:hover {
+            background-color: #f1f1f1;
+        }
+
+footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 14px;
+    color: #555;
+}
+.saved-card {
+  width: 220px;
+  padding: 15px;
+  margin: 15px;
+  background-color: #ffe4ec;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  font-family: 'Arial Rounded MT Bold', sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.saved-card img {
+  width: 180px;
+  height: auto;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+.saved-card .card-text {
+  font-size: 14px;
+  color: #444;
+  text-align: center;
+  margin-bottom: 10px;
+  white-space: pre-wrap;
+}
+
+.saved-card button {
+  margin: 5px;
+  padding: 6px 12px;
+  font-size: 14px;
+  border-radius: 20px;
+  border: none;
+  background-color: #e83577;
+  color: white;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.saved-card button:hover {
+  background-color: #c0275e;
+}
+.saved-cards-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  padding: 30px;
+  justify-items: center;
+  background-color: #fce4ec; /* light pink for aesthetic */
+}
+
+/* Inbox Area */
+#Inbox {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    height: 70vh;
+    position: relative;
+    overflow: hidden;
+}
+ 
+/* Emoji  mail */
+.emoji {
+    font-size: 80px;
+    margin-bottom: 20px;
+    animation: bounce 2s infinite;
+    cursor: pointer;
+}
+ 
+    .emoji:hover {
+        animation: spin 1s linear infinite;
+    }
+ 
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+ 
+    50% {
+        transform: translateY(-15px);
+    }
+}
+ 
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+ 
+    100% {
+        transform: rotate(360deg);
+    }
+}
+ 
+/* Message Box */
+.message {
+    background-color: #fff3f8;
+    border: 2px solid #f08fa0;
+    border-radius: 15px;
+    padding: 25px 40px;
+    color: #444;
+    font-style: italic;
+    font-size: 1.2rem;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+    text-align: center;
+    max-width: 400px;
+    width: 80%;
+    margin-bottom: 20px;
+}
+ 
+/* Subtext under message */
+.inboxSubtext {
+    font-size: 1rem;
+    color: #777;
+    margin-top: 5px;
+    margin-bottom: 20px;
+    font-style: italic;
+}
+ 
+/* Refresh Button */
+#Inbox a button.navButton, #inboxDraftButton {
+    background-color: #f08fa0;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 20px;
+    font-size: 1rem;
+    margin-top: 20px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease, background-color 0.3s;
+}
+ 
+    #Inbox a button.navButton:hover {
+        background-color: #e06c88;
+        transform: scale(1.05);
+    }
+ 
+/* Confetti Background */
+.confetti {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0; /* Confetti will stay behind everything */
+    pointer-events: none;
+    background-image: radial-gradient(circle, #ffc0cb 3px, transparent 3px), radial-gradient(circle, #f9a602 3px, transparent 3px), radial-gradient(circle, #4facfe 3px, transparent 3px), radial-gradient(circle, #43e97b 3px, transparent 3px);
+    background-size: 60px 60px;
+    background-position: 0 0, 30px 30px, 15px 15px, 45px 45px;
+    animation: moveConfetti 12s linear infinite;
+    opacity: 0.25;
+}
+ 
+@keyframes moveConfetti {
+    0% {
+        background-position: 0 0, 30px 30px, 15px 15px, 45px 45px;
+    }
+ 
+    100% {
+        background-position: 0 1200px, 30px 1230px, 15px 1215px, 45px 1245px;
+    }
+}
+.link-button {
+    background: none;
+    border: none;
+    color: #0000EE;
+    padding: 0;
+    font: inherit;
+    cursor: pointer;
+    text-decoration: underline;
+  }
+  
+  .link-button:hover {
+    color: #551A8B;
+  }
+
+  #editDetails {
+    display: flex;
+    font-family: 'Arial Rounded MT Bold', 'Segoe UI', sans-serif;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: #5c0a40;
+  }
+
+  #inputSection {
+    display: flex;
+    flex-direction: row;
+    padding: 5px;
+  }
+
+  #inputSection > div {
+    padding: 8px;  
+  }
+
+  #signUpBox {
+    font-family: 'Arial Rounded MT Bold', 'Segoe UI', sans-serif;
+  }
+
+  .pageH2 {
+    display: flex;
+    font-family: sans-serif;
+    align-items: center;
+    justify-content: center;
+    color: rgb(42, 98, 79);
+  }
+
+  #signUpBoxHeader {
+    border-radius: 30px;
+    padding: 5px;
+    border-style: solid;
+    border-color: rgb(42, 98, 79);
+    background-color: rgb(85, 177, 125);
+    box-shadow: 5px 5px rgb(42, 98, 79);
+  }
+  

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Star Kow</title>
+    <link rel="stylesheet" type="text/css" href="starKowStylesheet.css">
+    <script src="starKowJavaScript.js"></script>
+</head>
+<body>
+    <header id="pageBanner">
+  
+        <div class="logInMenu">
+          <button class="imageBtn" onclick="toggleLoginMenu()">
+            <img class="bannerTopButton" src="images/webIcons/sidebar.png" alt="sidebar" title="sidebar" />
+          </button>
+          <div id="LoginDropdown" class="dropdownContent">
+            <!-- Login links -->
+          </div>
+        </div>
+      
+        <img class="logo" src="images/webIcons/StarKowLogo.png" alt="Star Kow Logo" title="Our logo" />
+      
+        <div id="userPersonalButtons">
+      
+            <a id="basketLink" href="#">
+                <button class="imageBtn">
+                  <img class="bannerTopButton" src="images/webIcons/cart.png" alt="shopping cart" title="Card shopping basket" />
+                </button>
+              </a>    
+      
+              <a href="InboxPage.html" id="messageButton" style="display: none;">
+                <button class="imageBtn">
+                  <img class="bannerTopButton" src="images/webIcons/envelope.png" alt="message box" title="Messages" />
+                </button>
+              </a> 
+      
+          <div class="profileMenu">
+            <img src="images/webIcons/profile.png" class="profileIcon" onclick="toggleProfileMenu()" alt="Profile">
+            <div id="ProfileDropdown" class="dropdownContent">
+              <!-- Profile links -->
+            </div>
+          </div>
+      
+        </div>
+      </header>
+    <div id="subBanner">
+        <!--Navigation Menu Buttons-->
+        <a href="barnpage.html">
+            <!--Link to Home Page-->
+            <button class="navButton">Home</button>
+        </a>
+        <a href="cardMaker.html">
+            <button class="navButton">Make your own</button> <!--Make your own card-->
+        </a>
+        <a href="contactUs.html">
+            <button class="navButton">About us</button>
+        </a>
+
+    </div>
+    <div id="editDetails">
+    <h2>Edit Your Details</h2>
+    <form id="editForm">
+      <div id="inputSection"> <!--LABELS AND INPUT BOXES-->
+        <div class="labelColumn">
+        <label>Name: </label></br>
+        <label>Email: </label></br>
+        <label>Username: </label></br>
+        </div>
+        <div>
+        <input type="text" name="name" id="nameInput" required></br>
+        <input type="email" name="email" id="emailInput" required></br>
+        <input type="text" name="username" id="usernameInput" required></br>
+        </div>
+      </div>
+        <button type="submit" class="navButton">Save Changes</button>
+    </form>
+    <p><a href="userprofile.html">Back to Profile</a></p>
+  </div>
+    
+    
+    
+    <script>
+        async function loadUserInfo() {
+        const res = await fetch('/userinfo');
+        if (res.ok) {
+            const data = await res.json();
+            document.getElementById('nameInput').value = data.name;
+            document.getElementById('emailInput').value = data.email;
+            document.getElementById('usernameInput').value = data.username;
+        } else {
+            alert("Not logged in or unable to load profile.");
+            window.location.href = '/signin.html';
+        }
+        }
+    
+        document.getElementById('editForm').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const updatedData = {
+            name: document.getElementById('nameInput').value.trim(),
+            email: document.getElementById('emailInput').value.trim(),
+            username: document.getElementById('usernameInput').value.trim()
+        };
+    
+        const res = await fetch('/update-user', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(updatedData)
+        });
+    
+        const data = await res.json();
+        if (res.ok) {
+            alert(data.message);
+            window.location.href = '/userprofile';
+        } else {
+            alert("Update failed: " + data.message);
+        }
+        });
+    
+        loadUserInfo();
+    </script>
+    <footer>
+        <p>&copy; 2025 Star Kow. All rights reserved.</p>
+        </footer>
+</body>
+</html>

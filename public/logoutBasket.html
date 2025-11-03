@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Star Kow - Basket</title>
+  <link rel="stylesheet" type="text/css" href="starKowStylesheet.css">
+  <script src="starKowJavaScript.js"></script>
+</head>
+<body>
+
+    <header id="pageBanner">
+  
+        <div class="logInMenu">
+          <button class="imageBtn" onclick="toggleLoginMenu()">
+            <img class="bannerTopButton" src="images/webIcons/sidebar.png" alt="sidebar" title="sidebar" />
+          </button>
+          <div id="LoginDropdown" class="dropdownContent">
+            <!-- Login links -->
+          </div>
+        </div>
+      
+        <img class="logo" src="images/webIcons/StarKowLogo.png" alt="Star Kow Logo" title="Our logo" />
+      
+        <div id="userPersonalButtons">
+      
+            <a id="basketLink" href="#">
+                <button class="imageBtn">
+                  <img class="bannerTopButton" src="images/webIcons/cart.png" alt="shopping cart" title="Card shopping basket" />
+                </button>
+              </a>    
+      
+              <a href="InboxPage.html" id="messageButton" style="display: none;">
+                <button class="imageBtn">
+                  <img class="bannerTopButton" src="images/webIcons/envelope.png" alt="message box" title="Messages" />
+                </button>
+              </a> 
+      
+          <div class="profileMenu">
+            <img src="images/webIcons/profile.png" class="profileIcon" onclick="toggleProfileMenu()" alt="Profile">
+            <div id="ProfileDropdown" class="dropdownContent">
+              <!-- Profile links -->
+            </div>
+          </div>
+      
+        </div>
+      </header>
+
+  <div id="subBanner">
+    <a href="barnpage.html"><button class="navButton">Home</button></a>
+    <a href="cardMaker.html"><button class="navButton">Make your own</button></a>
+    <a href="contactUs.html"><button class="navButton">About us</button></a>
+  </div>
+
+  <main>
+    <section class="about-container">
+      <h1 class="pageHeader">Your Basket</h1>
+
+      <div id="basketItems">
+        <p>Login to view basket</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Star Kow. All rights reserved.</p>
+  </footer>
+</body>
+</html>

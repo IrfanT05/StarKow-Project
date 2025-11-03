@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Star Kow</title>
+<link rel="stylesheet" type="text/css" href="starKowStylesheet.css">
+<script src="starKowJavaScript.js"></script>
+</head>
+<body>
+    <header id="pageBanner">
+  
+        <div class="logInMenu">
+          <button class="imageBtn" onclick="toggleLoginMenu()">
+            <img class="bannerTopButton" src="images/webIcons/sidebar.png" alt="sidebar" title="sidebar" />
+          </button>
+          <div id="LoginDropdown" class="dropdownContent">
+            <!-- Login links -->
+          </div>
+        </div>
+      
+        <img class="logo" src="images/webIcons/StarKowLogo.png" alt="Star Kow Logo" title="Our logo" />
+      
+        <div id="userPersonalButtons">
+      
+          <a id="basketLink" href="#">
+            <button class="imageBtn">
+              <img class="bannerTopButton" src="images/webIcons/cart.png" alt="shopping cart" title="Card shopping basket" />
+            </button>
+          </a>              
+      
+          <a href="InboxPage.html" id="messageButton" style="display: none;">
+            <button class="imageBtn">
+              <img class="bannerTopButton" src="images/webIcons/envelope.png" alt="message box" title="Messages" />
+            </button>
+          </a>          
+      
+          <div class="profileMenu">
+            <img src="images/webIcons/profile.png" class="profileIcon" onclick="toggleProfileMenu()" alt="Profile">
+            <div id="ProfileDropdown" class="dropdownContent">
+              <!-- Profile links -->
+            </div>
+          </div>
+      
+        </div>
+      </header>
+    <div id="subBanner"> <!--Navigation Menu Buttons-->
+        <a href="barnpage.html"> <!--Link to Home Page-->
+            <button class="navButton">Home</button>
+        </a>
+        <a href="cardMaker.html">
+        <button class="navButton">Make your own</button> <!--Make your own card-->
+        </a>
+        <a href="contactUs.html">
+            <button class="navButton">About us</button>
+        </a>
+    </div>
+
+    <!-- Welcome Section -->
+
+    <section class="welcome-banner">
+        <h1>🌟 Welcome to StarKow! 🌟</h1> <h2>Moov-ing messages start here.</h2>
+        <p>
+            Create one-of-a-kind greeting cards that make people smile, laugh, and feel loved. 
+            Whether you're sending a birthday wish, a thank-you note, or just a little hello, 
+            we’ve got the perfect template—or you can make your own from scratch! 
+            Carousel through some of our templates below!
+        </p>
+    </section>
+
+    <section class="card-section">
+        <h2 class="section-title">Valentines</h2>
+      
+        <div class="carousel-wrapper">
+          <button class="arrow left" onclick="scrollCarousel('valentinesCarousel', -1)">❮</button>
+      
+          <div class="card-carousel" id="valentinesCarousel">
+            <a href="cardMaker.html?image=valentines1">
+              <div class="card-box">
+                <img src="images/cardImages/valentinesCard1.PNG" alt="Valentine Card 1">
+              </div>
+            </a>
+            <a href="cardMaker.html?image=valentines2">
+              <div class="card-box">
+                <img src="images/cardImages/valentinesCard2.png" alt="Valentine Card 2">
+              </div>
+            </a>
+            <a href="cardMaker.html?image=valentines3">
+              <div class="card-box">
+                <img src="images/cardImages/valentinesCard3.png" alt="Valentine Card 3">
+              </div>
+            </a>
+            <a href="cardMaker.html?image=valentines4">
+                <div class="card-box">
+                  <img src="images/cardImages/valentinesCard4.png" alt="Valentine Card 3">
+                </div>
+              </a>
+              <a href="cardMaker.html?image=valentines5">
+                <div class="card-box">
+                  <img src="images/cardImages/valentinesCard5.png" alt="Valentine Card 3">
+                </div>
+              </a>
+          </div>
+      
+          <button class="arrow right" onclick="scrollCarousel('valentinesCarousel', 1)">❯</button>
+        </div>
+      </section>
+      
+
+    <section class="card-section">
+        <h2 class="section-title">Birthdays</h2>
+
+        <div class="card-container">
+            <a href="cardMaker.html?image=birthday1">
+                <button class="card-box">
+                    <img src="images/cardImages/birthdayCard1.jpeg" alt="Birthday Card 1">
+                </button>
+            </a>
+            <a href="cardMaker.html?image=birthday2">
+                <button class="card-box">
+                    <img src="images/cardImages/birthdayCard2.jpg" alt="Birthday Card 2">
+                </button>
+            </a>
+            <a href="cardMaker.html?image=birthday3">
+                <button class="card-box">
+                    <img src="images/cardImages/birthdayCard3.jpg" alt="Birthday Card 3">
+                </button>
+            </a>
+        </div>
+    </section>
+
+
+    <section class="card-section">
+      <h2 class="section-title">Thank You</h2>
+
+      <div class="card-container">
+          <a href="cardMaker.html?image=thankYou1">
+              <button class="card-box">
+                  <img src="images/cardImages/thankYouCard1.PNG" alt="Thank You Card 1">
+              </button>
+          </a>
+          <a href="cardMaker.html?image=thankYou2">
+              <button class="card-box">
+                  <img src="images/cardImages/thankYouCard2.jpg" alt="Thank You Card 2">
+              </button>
+          </a>
+          <a href="cardMaker.html?image=thankYou3">
+              <button class="card-box">
+                  <img src="images/cardImages/thankYouCard3.jpg" alt="Thank You Card 3">
+              </button>
+          </a>
+          <a href="cardMaker.html?image=thankYou4">
+            <button class="card-box">
+                <img src="images/cardImages/thankYouCard4.jpg" alt="Thank You Card 4">
+            </button>
+        </a>
+      </div>
+  </section>
+</body>
+<footer>
+    <p>&copy; 2025 Star Kow. All rights reserved.</p>
+  </footer>
+</html>

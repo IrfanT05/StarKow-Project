@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Star Kow</title>
+    <link rel="stylesheet" type="text/css" href="starKowStylesheet.css">
+    <script src="starKowJavaScript.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <header id="pageBanner">
+  
+        <div class="logInMenu">
+          <button class="imageBtn" onclick="toggleLoginMenu()">
+            <img class="bannerTopButton" src="images/webIcons/sidebar.png" alt="sidebar" title="sidebar" />
+          </button>
+          <div id="LoginDropdown" class="dropdownContent">
+            <!-- Login links -->
+          </div>
+        </div>
+      
+        <img class="logo" src="images/webIcons/StarKowLogo.png" alt="Star Kow Logo" title="Our logo" />
+      
+        <div id="userPersonalButtons">
+      
+            <a id="basketLink" href="#">
+                <button class="imageBtn">
+                  <img class="bannerTopButton" src="images/webIcons/cart.png" alt="shopping cart" title="Card shopping basket" />
+                </button>
+              </a>    
+      
+              <a href="InboxPage.html" id="messageButton" style="display: none;">
+                <button class="imageBtn">
+                  <img class="bannerTopButton" src="images/webIcons/envelope.png" alt="message box" title="Messages" />
+                </button>
+              </a> 
+      
+          <div class="profileMenu">
+            <img src="images/webIcons/profile.png" class="profileIcon" onclick="toggleProfileMenu()" alt="Profile">
+            <div id="ProfileDropdown" class="dropdownContent">
+              <!-- Profile links -->
+            </div>
+          </div>
+      
+        </div>
+      </header>
+      
+    <div id="subBanner">
+        <!--Navigation Menu Buttons-->
+        <a href="barnpage.html">
+            <!--Link to Home Page-->
+            <button class="navButton">Home</button>
+        </a>
+        <a href="cardMaker.html">
+            <button class="navButton">Make your own</button> <!--Make your own card-->
+        </a>
+        <a href="contactUs.html">
+            <button class="navButton">About us</button>
+        </a>
+
+    </div>
+    <div id="cardMakerPage">
+        <div id="themeSelect">
+            <!--SELECT CARD THEME-->
+            <div id="themeButtons">
+                <button class="navButton active" onclick="filterImages('all', this)">All</button>
+                <button class="navButton" onclick="filterImages('mothersDay', this)">Mothers Day</button>
+                <button class="navButton" onclick="filterImages('valentines', this)">Valentines</button>
+                <button class="navButton" onclick="filterImages('engagements', this)">Engagements</button>
+                <button class="navButton" onclick="filterImages('babyShowers', this)">Baby Showers</button>
+                <button class="navButton" onclick="filterImages('thankYou', this)">Thank you</button>
+                <button class="navButton" onclick="filterImages('birthdays', this)">Birthdays</button>
+            </div>
+            <div class="photo-scroll">
+                <!-- Baby Shower cards-->
+                <img src="images/cardImages/babyShower1.png" data-category="babyShowers" data-image-name="babyShower1" onclick="selectImage(this)" />
+                <img src="images/cardImages/babyShower2.jpg" data-category="babyShowers" data-image-name="babyShower2" onclick="selectImage(this)" />
+                <img src="images/cardImages/babyShower3.jpg" data-category="babyShowers" data-image-name="babyShower3" onclick="selectImage(this)" />
+                <img src="images/cardImages/babyShower4.jpg" data-category="babyShowers" data-image-name="babyShower4" onclick="selectImage(this)" />
+                <!-- Mothers day cards-->
+                <img src="images/cardImages/mothersdayCard1.jpg" data-category="mothersDay" data-image-name="mothersDay1" onclick="selectImage(this)" />
+                <img src="images/cardImages/mothersdayCard2.jpg" data-category="mothersDay" data-image-name="mothersDay2" onclick="selectImage(this)" />
+                <img src="images/cardImages/mothersdayCard3.jpg" data-category="mothersDay" data-image-name="mothersDay3" onclick="selectImage(this)" />
+                <!-- Engagement cards-->
+                <img src="images/cardImages/engagementCard1.png" data-category="engagements" data-image-name="engagements1" onclick="selectImage(this)" />
+                <img src="images/cardImages/engagementCard2.jpg" data-category="engagements" data-image-name="engagements2" onclick="selectImage(this)" />
+                <img src="images/cardImages/engagementCard3.jpg" data-category="engagements" data-image-name="engagements3" onclick="selectImage(this)" />
+                <img src="images/cardImages/engagementCard4.jpg" data-category="engagements" data-image-name="engagements4" onclick="selectImage(this)" />
+                <!-- Birthday cards-->
+                <img src="images/cardImages/birthdayCard1.jpeg" data-category="birthdays" data-image-name="birthday1" onclick="selectImage(this)" />
+                <img src="images/cardImages/birthdayCard2.jpg" data-category="birthdays" data-image-name="birthday2" onclick="selectImage(this)" />
+                <img src="images/cardImages/birthdayCard3.jpg" data-category="birthdays" data-image-name="birthday3" onclick="selectImage(this)" />
+                <!-- Valentines cards-->
+                <img src="images/cardImages/valentinesCard1.PNG" data-category="valentines" data-image-name="valentines1" onclick="selectImage(this)" />
+                <img src="images/cardImages/valentinesCard2.png" data-category="valentines" data-image-name="valentines2" onclick="selectImage(this)" />
+                <img src="images/cardImages/valentinesCard3.png" data-category="valentines" data-image-name="valentines3" onclick="selectImage(this)" />
+                <img src="images/cardImages/valentinesCard4.PNG" data-category="valentines" data-image-name="valentines4" onclick="selectImage(this)" />
+                <img src="images/cardImages/valentinesCard5.PNG" data-category="valentines" data-image-name="valentines5" onclick="selectImage(this)" />
+                <!-- Thank you cards-->
+                <img src="images/cardImages/thankYouCard1.PNG" data-category="thankYou" data-image-name="thankYou1" onclick="selectImage(this)" />
+                <img src="images/cardImages/thankYouCard2.jpg" data-category="thankYou" data-image-name="thankYou2" onclick="selectImage(this)" />
+                <img src="images/cardImages/thankYouCard3.jpg" data-category="thankYou" data-image-name="thankYou3" onclick="selectImage(this)" />
+                <img src="images/cardImages/thankYouCard4.jpg" data-category="thankYou" data-image-name="thankYou4" onclick="selectImage(this)" />
+                <!-- Add more images with appropriate categories -->
+            </div>
+
+        </div>
+
+        <div id="cardPreview">
+            <!--PREVIEW OF CARD-->
+            <div class="left-side">
+                <input type="text" class="text-to" placeholder="To..." maxlength="40">
+                <textarea class="text-input" placeholder="Enter your message..."></textarea>
+                <input type="text" class="text-from" placeholder="From..." maxlength="40">
+            </div>            
+            
+            <div class="right-side">
+                <img id="focusImage" src="images/cardImages/templateCard.png" alt="Preview" class="preview-img">
+            </div>
+        </div> <!--PREVIEW OF CARD-->
+    </div>
+    <div style="text-align:center; margin-top: 20px;">
+        <button id="downloadButton" class="navButton">Download Card</button>
+        <button id="saveToBasketButton" class="navButton">Save to Basket</button>
+        <a href="emailCard.html">
+            <button id="emailCardButton" class="navButton">Email Card</button>
+          </a>
+    </div>
+    <div class="uploadWrapper">
+        <div class="uploadButtonContainer">
+            <label for="uploadImageInput" id="uploadLabel">
+                Upload Your Own Card
+            </label>
+            <input type="file" id="uploadImageInput" accept="image/*" onchange="handleUpload(this)" style="display:none;">
+        </div>
+        <div id="fileNameDisplayContainer">
+            <span id="fileNameDisplay"></span>
+        </div>
+    </div>    
+      
+    <script>
+        function parseTaggedText(customText) {
+            const to = (customText.match(/\[\[TO\]\](.*?)\[\[\/TO\]\]/s) || [])[1] || '';
+            const message = (customText.match(/\[\[MSG\]\](.*?)\[\[\/MSG\]\]/s) || [])[1] || '';
+            const from = (customText.match(/\[\[FROM\]\](.*?)\[\[\/FROM\]\]/s) || [])[1] || '';
+            return { to, message, from };
+        }
+        document.addEventListener('DOMContentLoaded', function () {
+    const downloadButton = document.getElementById('downloadButton');
+    const cardArea = document.getElementById('cardPreview');
+
+    // Parse customText from localStorage if it exists
+    const savedImage = localStorage.getItem('editingImage');
+    const savedText = localStorage.getItem('editingText');
+
+    if (savedImage && savedText) {
+        document.getElementById('focusImage').src = savedImage;
+
+        const parsed = parseTaggedText(savedText);
+        document.querySelector('.text-to').value = parsed.to;
+        document.querySelector('.text-input').value = parsed.message;
+        document.querySelector('.text-from').value = parsed.from;
+
+        localStorage.removeItem('editingImage');
+        localStorage.removeItem('editingText');
+    }
+
+    if (!downloadButton || !cardArea) {
+        console.error('Download button or Card preview area not found!');
+        return;
+    }
+
+    downloadButton.addEventListener('click', async function () {
+        downloadButton.style.display = 'none';
+
+        try {
+            const canvas = await html2canvas(cardArea, { scale: 2, backgroundColor: "#ffffff" });
+
+            const link = document.createElement('a');
+            link.download = 'My_Card.png';
+            link.href = canvas.toDataURL("image/png");
+            link.click();
+
+            try {
+                const res = await fetch('/card-downloaded', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' }
+                });
+                if (!res.ok) console.error('Failed to update downloaded count.');
+            } catch (error) {
+                console.error('Error sending download update:', error);
+            }
+
+        } catch (error) {
+            console.error('html2canvas error:', error);
+        } finally {
+            downloadButton.style.display = 'inline-flex';
+        }
+    });
+
+
+            document.getElementById('uploadImageInput').addEventListener('change', function (event) {
+                const file = event.target.files[0];
+                if (!file) return;
+
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    const img = document.getElementById('focusImage');
+                    img.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        });
+
+        document.getElementById('saveToBasketButton').addEventListener('click', async function () {
+            const to = document.querySelector('.text-to').value.trim();
+            const message = document.querySelector('.text-input').value.trim();
+            const from = document.querySelector('.text-from').value.trim();
+
+            const customText = `[[TO]]${to}[[/TO]][[MSG]]${message}[[/MSG]][[FROM]]${from}[[/FROM]]`;
+            const focusImage = document.getElementById('focusImage').getAttribute('src');
+
+            if (!focusImage) {
+                alert('Please select a card image first!');
+                return;
+            }
+
+            try {
+                const res = await fetch('/save-to-basket', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        image: focusImage,
+                        customText: customText
+                    })
+                });
+
+                const data = await res.json();
+                if (res.ok) {
+                    alert('✅ Card saved to your basket!');
+                } else {
+                    alert('❌ Failed to save card: ' + data.message);
+                }
+            } catch (error) {
+                console.error('Error saving card:', error);
+                alert('❌ Something went wrong while saving.');
+            }
+        });;
+        document.getElementById('emailCardButton').addEventListener('click', function () {
+            const image = document.getElementById('focusImage').getAttribute('src');
+            const to = document.querySelector('.text-to').value.trim();
+            const message = document.querySelector('.text-input').value.trim();
+            const from = document.querySelector('.text-from').value.trim();
+
+            const customText = `[[TO]]${to}[[/TO]][[MSG]]${message}[[/MSG]][[FROM]]${from}[[/FROM]]`;
+
+            localStorage.setItem('editingImage', image);
+            localStorage.setItem('editingText', customText);
+
+            // Navigate to emailCard.html after saving
+            window.location.href = 'emailCard.html';
+        });
+
+    </script>
+  <footer>
+    <p>&copy; 2025 Star Kow. All rights reserved.</p>
+  </footer>
+</body>
+</html>

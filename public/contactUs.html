@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Star Kow</title>
+    <link rel="stylesheet" type="text/css" href="starKowStylesheet.css">
+    <script src="starKowJavaScript.js"></script>
+</head>
+<body>
+    <header id="pageBanner">
+  
+        <div class="logInMenu">
+          <button class="imageBtn" onclick="toggleLoginMenu()">
+            <img class="bannerTopButton" src="images/webIcons/sidebar.png" alt="sidebar" title="sidebar" />
+          </button>
+          <div id="LoginDropdown" class="dropdownContent">
+            <!-- Login links -->
+          </div>
+        </div>
+      
+        <img class="logo" src="images/webIcons/StarKowLogo.png" alt="Star Kow Logo" title="Our logo" />
+      
+        <div id="userPersonalButtons">
+      
+            <a id="basketLink" href="#">
+                <button class="imageBtn">
+                  <img class="bannerTopButton" src="images/webIcons/cart.png" alt="shopping cart" title="Card shopping basket" />
+                </button>
+              </a>    
+      
+              <a href="InboxPage.html" id="messageButton" style="display: none;">
+                <button class="imageBtn">
+                  <img class="bannerTopButton" src="images/webIcons/envelope.png" alt="message box" title="Messages" />
+                </button>
+              </a> 
+      
+          <div class="profileMenu">
+            <img src="images/webIcons/profile.png" class="profileIcon" onclick="toggleProfileMenu()" alt="Profile">
+            <div id="ProfileDropdown" class="dropdownContent">
+              <!-- Profile links -->
+            </div>
+          </div>
+      
+        </div>
+      </header>
+    <div id="subBanner">
+        <!--Navigation Menu Buttons-->
+        <a href="barnpage.html">
+            <!--Link to Home Page-->
+            <button class="navButton">Home</button>
+        </a>
+        <a href="cardMaker.html">
+            <button class="navButton">Make your own</button> <!--Make your own card-->
+        </a>
+        <a href="contactUs.html">
+            <button class="navButton">About us</button>
+        </a>
+    </div>
+    <main>
+        <section class="about-container">
+            <h1 class="pageHeader">About Star Kow</h1>
+            <p>Welcome to <strong>Star Kow</strong>! We are a creative platform dedicated to providing beautifully crafted cards for all occasions. Whether it’s a birthday, wedding, or special event, we help you express your emotions with a personal touch.</p>
+        </section>
+
+
+        <section class="about-container">
+            <h2 class="pageHeader">Our Services</h2>
+            <ul>
+                <p>Browse a wide collection of ready-made greeting cards.</p>
+                <p>Customize your own cards with unique designs and messages.</p>
+                <p>Order printed versions or send digital copies instantly.</p>
+            </ul>
+        </section>
+
+        <section class="about-container">
+            <h2 class="pageHeader">Why Choose Us?</h2>
+            <ul>
+                <p>Easy-to-use customization tools.</p>
+                <p>Wide variety of templates for every occasion.</p>
+                <p>High-quality printing and digital options.</p>
+                <p>Affordable pricing with great value.</p>
+            </ul>
+        </section>
+
+        <section class="about-container">
+            <h2 class="pageHeader">Get in Touch</h2>
+            <p>We love hearing from our users! If you have any questions or feedback, feel free to contact us at <a href="mailto:support@starkow.com">support@starkow.com</a>.</p>
+            <p>Follow us on social media for the latest updates and inspiration!</p>
+        </section>
+    </main>
+
+        <footer>
+            <p>&copy; 2025 Star Kow. All rights reserved.</p>
+        </footer>
+</body>
+</html>

@@ -1,0 +1,132 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Star Kow</title>
+    <link rel="stylesheet" type="text/css" href="starKowStylesheet.css">
+    <script src="starKowJavaScript.js"></script>
+</head>
+<body>
+    <header id="pageBanner">
+  
+        <div class="logInMenu">
+          <button class="imageBtn" onclick="toggleLoginMenu()">
+            <img class="bannerTopButton" src="images/webIcons/sidebar.png" alt="sidebar" title="sidebar" />
+          </button>
+          <div id="LoginDropdown" class="dropdownContent">
+            <!-- Login links -->
+          </div>
+        </div>
+      
+        <img class="logo" src="images/webIcons/StarKowLogo.png" alt="Star Kow Logo" title="Our logo" />
+      
+        <div id="userPersonalButtons">
+      
+            <a id="basketLink" href="#">
+                <button class="imageBtn">
+                  <img class="bannerTopButton" src="images/webIcons/cart.png" alt="shopping cart" title="Card shopping basket" />
+                </button>
+              </a>    
+      
+              <a href="InboxPage.html" id="messageButton" style="display: none;">
+                <button class="imageBtn">
+                  <img class="bannerTopButton" src="images/webIcons/envelope.png" alt="message box" title="Messages" />
+                </button>
+              </a> 
+      
+          <div class="profileMenu">
+            <img src="images/webIcons/profile.png" class="profileIcon" onclick="toggleProfileMenu()" alt="Profile">
+            <div id="ProfileDropdown" class="dropdownContent">
+              <!-- Profile links -->
+            </div>
+          </div>
+      
+        </div>
+      </header>
+    <div id="subBanner">
+        <!--Navigation Menu Buttons-->
+        <a href="barnpage.html">
+            <!--Link to Home Page-->
+            <button class="navButton">Home</button>
+        </a>
+        <a href="cardMaker.html">
+            <button class="navButton">Make your own</button> <!--Make your own card-->
+        </a>
+        <a href="contactUs.html">
+            <button class="navButton">About us</button>
+        </a>
+    </div>
+</body>
+<br>
+<h2 class="pageH2">CREATE NEW ACCOUNT</h2><!--Subheading title for Payment Page-->
+<hr>
+<!-- FORM with onsubmit handler -->
+<div id="signUpBox">
+    <img class="logo" src="images/webIcons/profile.png" />
+    <!--Boxed Section that will contain all the payment form details-->
+    <div id="signUpBoxHeader">
+        <h3 id="signUpBoxTitle">Please Enter Your Details Below</h3> <!--Form Title-->
+    </div>
+    <br><br>
+    <form id="signupForm">
+        <!--Input form for sign up details to be validated by js-->
+        <div class="signupInput">
+            <!--Each input is in a div to make styling easiier later-->
+            <label for="name">Name</label>
+            <input type="text" id="name-input" name="name" placeholder="Enter your full name">
+        </div>
+        <div class="signupInput">
+            <label for="email">Email</label>
+            <input type="text" id="email-input" name="email" placeholder="Enter your email">
+        </div>
+        <div class="signupInput">
+            <label for="userName">Username</label>
+            <input type="text" id="username-input" name="username" placeholder="Please choose a unique username">
+        </div>
+        <div class="signupInput">
+            <label for="passWord">Password</label>
+            <input type="text" id="password-input" name="password" placeholder="Enter your password">
+        </div>
+        <button type="submit" id="submitButton" class="navButton">Submit</button> <!--Submition Button that triggers js validation-->
+    </form>
+</div>
+<p id="message"></p>
+</body>
+<script>
+  document.getElementById('signupForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    console.log("📨 Form submitted");
+
+    const res = await fetch('/signup', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: document.getElementById('name-input').value,
+        email: document.getElementById('email-input').value,
+        username: document.getElementById('username-input').value,
+        password: document.getElementById('password-input').value
+      })
+    });
+
+    const data = await res.json();
+
+    // ✅ Update the message box
+    const messageBox = document.getElementById('message');
+    messageBox.textContent = data.message;
+    messageBox.style.color = res.ok ? "green" : "red";
+
+    // ✅ If signup was successful, redirect after short delay
+    if (res.ok) {
+      setTimeout(() => {
+        window.location.href = "/signin.html";
+      }, 1500); // wait 1.5 seconds before redirect
+    }
+
+    console.log("✅ Server responded:", data);
+  });
+</script>
+
+<footer>
+    <p>&copy; 2025 Star Kow. All rights reserved.</p>
+  </footer>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Star Kow - Profile</title>
+    <link rel="stylesheet" type="text/css" href="starKowStylesheet.css">
+    <script src="starKowJavaScript.js"></script>
+</head>
+<body>
+
+    <header id="pageBanner">
+  
+        <div class="logInMenu">
+          <button class="imageBtn" onclick="toggleLoginMenu()">
+            <img class="bannerTopButton" src="images/webIcons/sidebar.png" alt="sidebar" title="sidebar" />
+          </button>
+          <div id="LoginDropdown" class="dropdownContent">
+            <!-- Login links -->
+          </div>
+        </div>
+      
+        <img class="logo" src="images/webIcons/StarKowLogo.png" alt="Star Kow Logo" title="Our logo" />
+      
+        <div id="userPersonalButtons">
+      
+            <a id="basketLink" href="#">
+                <button class="imageBtn">
+                  <img class="bannerTopButton" src="images/webIcons/cart.png" alt="shopping cart" title="Card shopping basket" />
+                </button>
+              </a>    
+      
+              <a href="InboxPage.html" id="messageButton" style="display: none;">
+                <button class="imageBtn">
+                  <img class="bannerTopButton" src="images/webIcons/envelope.png" alt="message box" title="Messages" />
+                </button>
+              </a> 
+      
+          <div class="profileMenu">
+            <img src="images/webIcons/profile.png" class="profileIcon" onclick="toggleProfileMenu()" alt="Profile">
+            <div id="ProfileDropdown" class="dropdownContent">
+              <!-- Profile links -->
+            </div>
+          </div>
+      
+        </div>
+      </header>
+
+    <div id="subBanner">
+        <!-- Navigation Menu Buttons -->
+        <a href="barnpage.html">
+            <button class="navButton">Home</button>
+        </a>
+        <a href="cardMaker.html">
+            <button class="navButton">Make your own</button>
+        </a>
+        <a href="contactUs.html">
+            <button class="navButton">About us</button>
+        </a>
+    </div>
+
+    <main>
+        <section class="about-container">
+            <h1 class="pageHeader" id="greeting">Welcome!</h1>
+            <p><strong>Username:</strong> <span id="username">Loading...</span></p>
+            <p><strong>Cards Downloaded:</strong> <span id="cardsDownloaded">Loading...</span></p>
+            <p><strong>Saved Cards:</strong> <span id="savedCards">Loading...</span></p>
+            <p><strong>Saved Drafts:</strong> <span id="savedDrafts">Loading...</span></p>
+
+            <div class="profileLinks">
+                <a href="/mailDrafts.html">View Saved Cards</a> |
+                <a href="/basket">Go to Basket</a> |
+                <a href="/logout">Logout</a> |
+                <button class="link-button" onclick="deleteAccount()">Delete My Account</button> |
+                <a href="/editAccount.html">Edit Details</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Star Kow. All rights reserved.</p>
+    </footer>
+
+    <script>
+    function deleteAccount() {
+      if (!confirm("Are you sure you want to delete your account? This cannot be undone.")) return;
+
+      fetch('/delete-account', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' }
+      })
+      .then(res => res.json())
+      .then(data => {
+        alert(data.message);
+        if (data.message.includes("success")) {
+          window.location.href = '/'; // or show a goodbye screen
+        }
+      })
+      .catch(err => {
+        console.error("❌ Delete account error:", err);
+        alert("Something went wrong. Please try again.");
+      });
+    }
+
+    async function loadUserInfo() {
+        try {
+            const res = await fetch('/userinfo');
+            if (res.ok) {
+                const user = await res.json();
+                document.getElementById('greeting').textContent = `Welcome, ${user.name}!`;
+                document.getElementById('username').textContent = user.username;
+                document.getElementById('cardsDownloaded').textContent = user.downloadedCards || '0';
+                document.getElementById('savedCards').textContent = user.savedCards ? user.savedCards.length : '0';
+                document.getElementById('savedDrafts').textContent = user.savedDrafts ? user.savedDrafts.length : '0';
+            } else {
+                window.location.href = '/';
+            }
+        } catch (error) {
+            console.error('Error fetching user info:', error);
+            window.location.href = '/';
+        }
+    }
+
+    loadUserInfo();
+    </script>
+</body>
+</html>

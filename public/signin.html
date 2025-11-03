@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Star Kow</title>
+    <link rel="stylesheet" type="text/css" href="starKowStylesheet.css">
+    <script src="starKowJavaScript.js"></script>
+</head>
+<body>
+    <header id="pageBanner">
+  
+        <div class="logInMenu">
+          <button class="imageBtn" onclick="toggleLoginMenu()">
+            <img class="bannerTopButton" src="images/webIcons/sidebar.png" alt="sidebar" title="sidebar"/>
+          </button>
+          <div id="LoginDropdown" class="dropdownContent">
+            <!-- Login links -->
+          </div>
+        </div>
+      
+        <img class="logo" src="images/webIcons/StarKowLogo.png" alt="Star Kow Logo" title="Our logo" />
+      
+        <div id="userPersonalButtons">
+      
+            <a id="basketLink" href="#">
+                <button class="imageBtn">
+                  <img class="bannerTopButton" src="images/webIcons/cart.png" alt="shopping cart" title="Card shopping basket" />
+                </button>
+              </a>    
+      
+              <a href="InboxPage.html" id="messageButton" style="display: none;">
+                <button class="imageBtn">
+                  <img class="bannerTopButton" src="images/webIcons/envelope.png" alt="message box" title="Messages" />
+                </button>
+              </a> 
+      
+          <div class="profileMenu">
+            <img src="images/webIcons/profile.png" class="profileIcon" onclick="toggleProfileMenu()" alt="Profile">
+            <div id="ProfileDropdown" class="dropdownContent">
+              <!-- Profile links -->
+            </div>
+          </div>
+        </div>
+      </header>
+    <div id="subBanner">
+        <!--Navigation Menu Buttons-->
+        <a href="barnpage.html">
+            <!--Link to Home Page-->
+            <button class="navButton">Home</button>
+        </a>
+        <a href="cardMaker.html">
+            <button class="navButton">Make your own</button> <!--Make your own card-->
+        </a>
+        <a href="contactUs.html">
+            <button class="navButton">About us</button>
+        </a>
+    </div>
+</body>
+<br>
+<h2 class="pageH2">SIGN IN TO YOUR ACCOUNT</h2>
+<hr>
+
+<!-- Container for the login form, matches signup page style -->
+<div id="signUpBox">
+    <!-- You can rename this to #signInBox if you want -->
+    <img class="logo" src="images/webIcons/profile.png" />
+
+    <div id="signUpBoxHeader">
+        <!-- Reusing same header class -->
+        <h3 id="signUpBoxTitle">Please Enter Your Login Details</h3>
+    </div>
+
+    <br><br>
+    <form id="signinForm">
+        <div class="signupInput">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" placeholder="Enter your username" required>
+        </div>
+        <div class="signupInput">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Enter your password" required>
+        </div>
+        <button type="submit" id="submitButton" class="navButton">Sign In</button>
+    </form>
+</div>
+
+<p id="message"></p>
+
+<script>
+    document.getElementById('signinForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+    
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+    
+      const res = await fetch('/signin', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password })
+      });
+    
+      const data = await res.json();
+      const msg = document.getElementById('message');
+      msg.textContent = data.message;
+      msg.style.color = res.status === 200 ? 'green' : 'red';
+    
+      if (res.status === 200) {
+        window.location.href = '/userprofile';  // Redirect to profile page on success
+      }
+    });
+</script>    
+<footer>
+    <p>&copy; 2025 Star Kow. All rights reserved.</p>
+  </footer>
+</body>
+</html>
